@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Haya Fatima — Digital Creator & Social Media Strategist</title>
+<style>
+  :root{
+    --bg:#f8fafc;
+    --surface:#ffffff;
+    --border:#e2e8f0;
+    --ink:#1e293b;
+    --ink-soft:#475569;
+    --ink-faint:#94a3b8;
+    --accent:#1e3a5f;
+    --accent-soft:#eef2f7;
+    --ring:rgba(30,58,95,0.12);
+    --radius:14px;
+    --max:920px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.55;
+  }
+
+  a{color:inherit;text-decoration:none;}
+
+  .wrap{
+    max-width:var(--max);
+    margin:0 auto;
+    padding:0 28px;
+  }
+
+  /* ---------- Header ---------- */
+  header{
+    padding:72px 0 48px;
+    border-bottom:1px solid var(--border);
+  }
+
+  .id-row{
+    display:flex;
+    align-items:center;
+    gap:20px;
+    flex-wrap:wrap;
+  }
+
+  .monogram{
+    width:64px;
+    height:64px;
+    min-width:64px;
+    border-radius:50%;
+    background:var(--accent);
+    color:#f8fafc;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:22px;
+    font-weight:600;
+    letter-spacing:0.02em;
+  }
+
+  .id-text h1{
+    margin:0 0 4px;
+    font-size:clamp(28px,4vw,38px);
+    font-weight:700;
+    letter-spacing:-0.02em;
+    color:var(--ink);
+  }
+
+  .id-text p.role{
+    margin:0;
+    font-size:16px;
+    color:var(--ink-soft);
+    font-weight:500;
+    letter-spacing:0.01em;
+  }
+
+  .header-actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-top:32px;
+    align-items:center;
+  }
+
+  .link-pill{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:10px 18px;
+    border-radius:999px;
+    border:1px solid var(--border);
+    background:var(--surface);
+    font-size:14px;
+    font-weight:600;
+    color:var(--accent);
+    transition:border-color .15s ease, box-shadow .15s ease, transform .15s ease;
+  }
+  .link-pill:hover{
+    border-color:var(--accent);
+    box-shadow:0 0 0 3px var(--ring);
+    transform:translateY(-1px);
+  }
+  .link-pill svg{width:15px;height:15px;flex:none;}
+
+  .download-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:12px 22px;
+    border-radius:999px;
+    border:none;
+    background:var(--accent);
+    color:#f8fafc;
+    font-size:14px;
+    font-weight:700;
+    letter-spacing:0.01em;
+    cursor:pointer;
+    transition:opacity .15s ease, transform .15s ease;
+    font-family:inherit;
+  }
+  .download-btn:hover{opacity:0.88;transform:translateY(-1px);}
+  .download-btn:active{transform:translateY(0);}
+  .download-btn svg{width:16px;height:16px;flex:none;}
+
+  .download-status{
+    font-size:13px;
+    color:var(--ink-faint);
+    margin-left:2px;
+  }
+
+  /* ---------- Sections ---------- */
+  section{
+    padding:64px 0;
+    border-bottom:1px solid var(--border);
+  }
+  section:last-of-type{border-bottom:none;}
+
+  .eyebrow{
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+    margin:0 0 10px;
+  }
+
+  h2.section-title{
+    font-size:clamp(22px,3vw,28px);
+    font-weight:700;
+    letter-spacing:-0.01em;
+    margin:0 0 40px;
+    color:var(--ink);
+  }
+
+  /* ---------- About / Skills grid ---------- */
+  .skills-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:24px;
+  }
+
+  .skill-card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:28px 26px;
+  }
+
+  .skill-card h3{
+    margin:0 0 18px;
+    font-size:15px;
+    font-weight:700;
+    color:var(--accent);
+    padding-bottom:14px;
+    border-bottom:1px solid var(--border);
+  }
+
+  .skill-card ul{
+    list-style:none;
+    margin:0;
+    padding:0;
+    display:flex;
+    flex-direction:column;
+    gap:11px;
+  }
+
+  .skill-card li{
+    font-size:14px;
+    color:var(--ink-soft);
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+  }
+
+  .skill-card li::before{
+    content:"";
+    width:5px;
+    height:5px;
+    border-radius:50%;
+    background:var(--ink-faint);
+    flex:none;
+    transform:translateY(-2px);
+  }
+
+  /* ---------- Featured links ---------- */
+  .featured-list{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+
+  .feature-card{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:22px 26px;
+    transition:border-color .15s ease, box-shadow .15s ease;
+  }
+
+  .feature-card:hover{
+    border-color:var(--accent);
+    box-shadow:0 4px 18px rgba(15,23,42,0.06);
+  }
+
+  .feature-left{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    min-width:0;
+  }
+
+  .feature-index{
+    font-size:13px;
+    font-weight:700;
+    color:var(--ink-faint);
+    min-width:22px;
+  }
+
+  .feature-text h3{
+    margin:0 0 4px;
+    font-size:15.5px;
+    font-weight:700;
+    color:var(--ink);
+  }
+
+  .feature-text p{
+    margin:0;
+    font-size:13.5px;
+    color:var(--ink-soft);
+  }
+
+  .feature-tag{
+    font-size:11.5px;
+    font-weight:700;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--accent);
+    background:var(--accent-soft);
+    padding:6px 12px;
+    border-radius:999px;
+    white-space:nowrap;
+    flex:none;
+  }
+
+  .feature-arrow{
+    color:var(--ink-faint);
+    flex:none;
+    display:flex;
+  }
+  .feature-arrow svg{width:16px;height:16px;}
+
+  /* ---------- Footer ---------- */
+  footer{
+    padding:40px 0 60px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+    font-size:13px;
+    color:var(--ink-faint);
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:760px){
+    .skills-grid{grid-template-columns:1fr;}
+  }
+
+  @media (max-width:560px){
+    header{padding:52px 0 40px;}
+    .wrap{padding:0 20px;}
+    section{padding:48px 0;}
+    .feature-card{flex-direction:column;align-items:flex-start;}
+    .feature-tag{margin-left:40px;}
+    footer{flex-direction:column;align-items:flex-start;}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important; scroll-behavior:auto !important;}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- ============ HEADER ============ -->
+  <header>
+    <div class="id-row">
+      <div class="monogram">HF</div>
+      <div class="id-text">
+        <h1>Haya Fatima</h1>
+        <p class="role">Digital Creator &amp; Social Media Strategist</p>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <a class="link-pill" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit LinkedIn profile">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8.25h4V23h-4V8.25zM8.5 8.25h3.83v2.01h.05c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.14V23h-4v-6.9c0-1.65-.03-3.77-2.3-3.77-2.3 0-2.65 1.8-2.65 3.65V23h-4V8.25z"/></svg>
+        LinkedIn
+      </a>
+      <a class="link-pill" href="https://www.behance.net/" target="_blank" rel="noopener noreferrer" aria-label="Visit Behance portfolio">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M0 4.5h9.75c2.4 0 4.13 1.24 4.13 3.38 0 1.6-.9 2.6-2.24 3.1 1.83.45 2.9 1.7 2.9 3.6 0 2.75-2.1 4.17-5.1 4.17H0V4.5zm4.13 6.53h4.6c1.2 0 2.06-.55 2.06-1.68 0-1.15-.85-1.6-2.06-1.6h-4.6v3.28zm0 6.9h4.9c1.4 0 2.35-.6 2.35-1.87 0-1.28-.95-1.85-2.35-1.85h-4.9v3.72zM24 14.9h-7.36c.1 1.9 1.15 2.85 2.86 2.85 1.23 0 2.1-.55 2.35-1.4H24c-.5 2.4-2.6 3.65-5.55 3.65-3.6 0-5.87-2.4-5.87-6.1 0-3.5 2.3-6.1 5.75-6.1 3.75 0 5.9 2.75 5.67 7.1zM16.7 12.5h4.3c-.06-1.5-1.05-2.35-2.15-2.35-1.2 0-2.03.8-2.15 2.35zM15 3h6v1.6h-6V3z"/></svg>
+        Behance
+      </a>
+
+      <button class="download-btn" id="downloadBtn" type="button" aria-label="Download this page as an HTML file">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>
+        Download Page (.html)
+      </button>
+      <span class="download-status" id="downloadStatus"></span>
+    </div>
+  </header>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about">
+    <p class="eyebrow">About</p>
+    <h2 class="section-title">Skill Set &amp; Core Competencies</h2>
+
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h3>Creative &amp; Visual Design</h3>
+        <ul>
+          <li>Graphic Design</li>
+          <li>Visual Branding</li>
+          <li>Typography Hierarchy</li>
+          <li>Color Psychology</li>
+          <li>Asset Creation</li>
+          <li>Digital Layouts</li>
+        </ul>
+      </div>
+
+      <div class="skill-card">
+        <h3>Social Media &amp; Marketing</h3>
+        <ul>
+          <li>Social Media Management (SMM)</li>
+          <li>Content Strategy</li>
+          <li>Digital Campaigns</li>
+          <li>Copywriting</li>
+          <li>Tag Optimization</li>
+        </ul>
+      </div>
+
+      <div class="skill-card">
+        <h3>Administration &amp; Execution</h3>
+        <ul>
+          <li>Project Documentation</li>
+          <li>Workflow Tracking</li>
+          <li>Professional Report Writing (MS Word)</li>
+          <li>Strategic Digital Networking</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FEATURED LINKS ============ -->
+  <section id="featured">
+    <p class="eyebrow">Featured</p>
+    <h2 class="section-title">Selected Work &amp; Live Nodes</h2>
+
+    <div class="featured-list">
+
+      <a class="feature-card" href="https://www.behance.net/" target="_blank" rel="noopener noreferrer">
+        <div class="feature-left">
+          <span class="feature-index">01</span>
+          <div class="feature-text">
+            <h3>Brand Visual Identity Set</h3>
+            <p>Logo suite, color system &amp; typography guide</p>
+          </div>
+        </div>
+        <span class="feature-tag">Behance</span>
+        <span class="feature-arrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+        </span>
+      </a>
+
+      <a class="feature-card" href="https://www.behance.net/" target="_blank" rel="noopener noreferrer">
+        <div class="feature-left">
+          <span class="feature-index">02</span>
+          <div class="feature-text">
+            <h3>Social Campaign Layouts</h3>
+            <p>Multi-platform content series for a product launch</p>
+          </div>
+        </div>
+        <span class="feature-tag">Case Study</span>
+        <span class="feature-arrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+        </span>
+      </a>
+
+      <a class="feature-card" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">
+        <div class="feature-left">
+          <span class="feature-index">03</span>
+          <div class="feature-text">
+            <h3>Strategy &amp; Growth Notes</h3>
+            <p>Published insights on content strategy &amp; audience growth</p>
+          </div>
+        </div>
+        <span class="feature-tag">LinkedIn</span>
+        <span class="feature-arrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+        </span>
+      </a>
+
+      <a class="feature-card" href="https://www.behance.net/" target="_blank" rel="noopener noreferrer">
+        <div class="feature-left">
+          <span class="feature-index">04</span>
+          <div class="feature-text">
+            <h3>Digital Layout Archive</h3>
+            <p>Editorial &amp; presentation layouts for client reports</p>
+          </div>
+        </div>
+        <span class="feature-tag">Portfolio</span>
+        <span class="feature-arrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+        </span>
+      </a>
+
+    </div>
+  </section>
+
+  <footer>
+    <span>© <span id="year"></span> Haya Fatima. All rights reserved.</span>
+    <span>Designed for clarity &amp; precision.</span>
+  </footer>
+
+</div>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  document.getElementById('downloadBtn').addEventListener('click', function () {
+    var statusEl = document.getElementById('downloadStatus');
+    try {
+      var htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      var blob = new Blob([htmlContent], { type: 'text/html' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'haya-fatima-portfolio.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      statusEl.textContent = 'Downloaded ✓';
+      setTimeout(function () { statusEl.textContent = ''; }, 2500);
+    } catch (err) {
+      statusEl.textContent = 'Download failed';
+    }
+  });
+</script>
+
+</body>
+</html>
